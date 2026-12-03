@@ -6,6 +6,14 @@
  * @apiSuccess (200) {Date} createdAt
  * @apiSuccess (200) {Date} updatedAt
  */
+
+/**
+ * @apiDefine ErrorHandler
+ * @apiError {Object[]} errors
+ * @apiError {Number} errors.status
+ * @apiError {String} errors.code
+ * @apiError {String} errors.message
+ */
 module.exports = {
   tableName: 'users',
 

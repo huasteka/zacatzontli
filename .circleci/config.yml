@@ -27,6 +27,9 @@ jobs:
           pkg-manager: npm
           override-ci-command: npm install
       - run:
+          name: "Lint"
+          command: "npm run lint"
+      - run:
           name: "Download Istanbul"
           command: "npm install -g istanbul"
       - run:

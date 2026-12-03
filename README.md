@@ -33,7 +33,7 @@ Change the default values at `config/datastores.js` or set the required environm
 ```
 DATABASE_URL=[postgres_db_connection_url]
 JWT_SECRET_KEY=[jwt_secret_key]
-BCRYPT_PASSWORD_SALT=[bcrypt_password_salt]
+BCRYPT_PASSWORD_SALT=[bcrypt_salt_rounds, defaults to 12]
 ```
 
 ## Tests
