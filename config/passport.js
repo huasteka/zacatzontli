@@ -13,7 +13,14 @@ const jwtOptions = {
 };
 
 const strategy = new StrategyJWT(jwtOptions, (async (payload, next) => {
-  const user = await User.findOne({ id: payload.user_id }).then();
+  let user;
+  try {
+    user = await User.findOne({ id: payload.user_id });
+  } catch (err) {
+    // Passport ignores the returned promise, so a rejection here would be
+    // unhandled and would terminate the process.
+    return next(err);
+  }
 
   if (!user) {
     const err = {
