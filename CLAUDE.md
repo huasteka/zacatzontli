@@ -40,7 +40,7 @@ const res = await request.execute(sails.hooks.http.app).get('/api/users/profile'
 - `JWT_SECRET_KEY` — read via `jwt.js` (falls back to a hardcoded default). Used both by `config/passport.js` (verification) and `sails.config.custom.jwtSecretKey` (signing in `create-token` helper).
 - `BCRYPT_PASSWORD_SALT` — bcrypt salt **rounds** (integer, default 12), exposed as `sails.config.custom.bcryptSaltRounds`.
 - `config/bootstrap.js` seeds two demo users when the `users` table is empty.
-- `NODE_ENV` is not set by the `Dockerfile`, Compose or k8s, so those deployments run the development config.
+- `NODE_ENV` is not set by the `Dockerfile` or Compose, so those deployments run the development config.
 
 ## Architecture
 
