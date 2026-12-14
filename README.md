@@ -11,8 +11,8 @@ Zacatzontli is an open source lightweight authentication manager API developed w
 The minimum requirements are:
 
 - [PostgreSQL](http://www.postgresql.org) (>= 9.3)
-- [Node JS](https://nodejs.org) (~ 14.21.3)
-- [Sails JS](https://sailsjs.com/) (~ 1.4.2)
+- [Node JS](https://nodejs.org) (>= 24)
+- [Sails JS](https://sailsjs.com/) (~ 1.5, installed by `npm install`)
 
 ## Installation
 
