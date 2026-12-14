@@ -1,7 +1,7 @@
 # Zacatzontli
 
-[![CircleCI](https://dl.circleci.com/status-badge/img/gh/huasteka/zacatzontli/tree/master.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/huasteka/zacatzontli/tree/master)
-[![codecov](https://codecov.io/gh/huasteka/zacatzontli/branch/master/graph/badge.svg)](https://codecov.io/gh/huasteka/zacatzontli)
+[![CircleCI](https://dl.circleci.com/status-badge/img/gh/huasteka/zacatzontli/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/huasteka/zacatzontli/tree/main)
+[![codecov](https://codecov.io/gh/huasteka/zacatzontli/branch/main/graph/badge.svg)](https://codecov.io/gh/huasteka/zacatzontli)
 
 Zacatzontli is an open source lightweight authentication manager API developed with [Node JS](https://nodejs.org).
 
