@@ -1,5 +1,5 @@
 const chai = require('chai');
-const chaiHttp = require('chai-http');
+const { default: chaiHttp, request } = require('chai-http');
 
 chai.should();
 chai.use(chaiHttp);
@@ -16,7 +16,7 @@ describe('GET /api/users/:userId', () => {
   });
 
   it('should return an user by id', async () => {
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .get(`/api/users/${validUser.id}`)
       .set('Authorization', `Bearer ${token}`);
 
@@ -24,7 +24,7 @@ describe('GET /api/users/:userId', () => {
   });
 
   it('should return a 404 not found status', async () => {
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .get('/api/users/9999')
       .set('Authorization', `Bearer ${token}`);
 

@@ -1,5 +1,5 @@
 const chai = require('chai');
-const chaiHttp = require('chai-http');
+const { default: chaiHttp, request } = require('chai-http');
 
 chai.should();
 chai.use(chaiHttp);
@@ -13,7 +13,7 @@ describe('POST /api/auth/sign-up', () => {
       password: 's1gnUP!'
     };
 
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .post('/api/auth/sign-up')
       .send(validUser);
 
@@ -23,7 +23,7 @@ describe('POST /api/auth/sign-up', () => {
   it('should return a 400 bad request status', async () => {
     const invalidUser = {};
 
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .post('/api/auth/sign-up')
       .send(invalidUser);
 

@@ -1,5 +1,5 @@
 const chai = require('chai');
-const chaiHttp = require('chai-http');
+const { default: chaiHttp, request } = require('chai-http');
 
 chai.should();
 chai.use(chaiHttp);
@@ -17,7 +17,7 @@ describe('POST /api/users/:userId/change-password', () => {
   it('should update the user\'s password', async () => {
     const payload = { password: 'ch4ng3r', passwordConfirmation: 'ch4ng3r' };
 
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .post(`/api/users/${validUser.id}/change-password`)
       .send(payload)
       .set('Authorization', `Bearer ${token}`);
@@ -35,7 +35,7 @@ describe('POST /api/users/:userId/change-password', () => {
   it('should return a 404 not found status if user is not found', async () => {
     const payload = { password: 'ch4ng3r', passwordConfirmation: 'ch4ng3r' };
 
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .post('/api/users/9999/change-password')
       .send(payload)
       .set('Authorization', `Bearer ${token}`);
@@ -46,7 +46,7 @@ describe('POST /api/users/:userId/change-password', () => {
   it('should return a 400 bad request status', async () => {
     const updated = { password: 'ch4ng3r', passwordConfirmation: 'r3gn4hc' };
 
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .post(`/api/users/${validUser.id}/change-password`)
       .send(updated)
       .set('Authorization', `Bearer ${token}`);

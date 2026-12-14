@@ -1,5 +1,5 @@
 const chai = require('chai');
-const chaiHttp = require('chai-http');
+const { default: chaiHttp, request } = require('chai-http');
 
 chai.should();
 chai.use(chaiHttp);
@@ -9,7 +9,7 @@ describe('DELETE /api/users/:userId', () => {
     let validUser = await User.findOne({ email: 'test@test.com' });
     let token = await sails.helpers.security.createToken(validUser.id);
 
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .delete('/api/users/9999')
       .set('Authorization', `Bearer ${token}`);
 
@@ -21,7 +21,7 @@ describe('DELETE /api/users/:userId', () => {
     const deleteUser = await User.create(deleteUserPayload).fetch();
     const deleteUserToken = await sails.helpers.security.createToken(deleteUser.id);
 
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .delete(`/api/users/${deleteUser.id}`)
       .set('Authorization', `Bearer ${deleteUserToken}`);
 

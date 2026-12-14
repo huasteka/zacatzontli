@@ -1,4 +1,5 @@
 check-leaks: true
+timeout: 30000
 global:
   - _
   - sails

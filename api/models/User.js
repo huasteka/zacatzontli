@@ -42,11 +42,12 @@ module.exports = {
     return _.omit(this, ['password']);
   },
 
-  beforeCreate: async function (user, proceed) {
-    const hashedPassword = await sails.helpers.security.hashPassword(
-      user.password
-    );
-    user.password = hashedPassword;
-    proceed();
+  // Must not be an `async function`: `createEach` runs this hook through
+  // `async.each`, which does not pass `proceed` to async functions.
+  beforeCreate: function (user, proceed) {
+    sails.helpers.security.hashPassword(user.password).then((hashedPassword) => {
+      user.password = hashedPassword;
+      proceed();
+    }, proceed);
   },
 };
