@@ -1,5 +1,5 @@
 const chai = require('chai');
-const chaiHttp = require('chai-http');
+const { default: chaiHttp, request } = require('chai-http');
 
 chai.should();
 chai.use(chaiHttp);
@@ -17,7 +17,7 @@ describe('PUT /api/users/:userId', () => {
   it('should update the user\'s name', async () => {
     const payload = { name: 'Updated Test Name' };
 
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .put(`/api/users/${validUser.id}`)
       .send(payload)
       .set('Authorization', `Bearer ${token}`);
@@ -27,7 +27,7 @@ describe('PUT /api/users/:userId', () => {
   });
 
   it('should return a 400 bad request status', async () => {
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .put(`/api/users/${validUser.id}`)
       .send({ email: 'another@test.com' })
       .set('Authorization', `Bearer ${token}`);
@@ -36,7 +36,7 @@ describe('PUT /api/users/:userId', () => {
   });
 
   it('should return a 404 not found status if user is not found', async () => {
-    const res = await chai.request(sails.hooks.http.app)
+    const res = await request.execute(sails.hooks.http.app)
       .put('/api/users/9999')
       .send({ name: 'Updated Test' })
       .set('Authorization', `Bearer ${token}`);

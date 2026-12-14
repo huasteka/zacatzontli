@@ -17,12 +17,15 @@ module.exports = {
   exits: {
     success: {
       outputFriendlyName: 'Hashed password',
-      outputDescription: 'A hashed password using bcrypt library with 12 salt rounds.',
+      outputDescription: 'A hashed password using bcrypt library with `sails.config.custom.bcryptSaltRounds` salt rounds (default 12).',
     },
   },
 
   fn: async function (inputs, exits) {
-    const hashedPassword = await bcrypt.hash(inputs.password, 12);
+    const hashedPassword = await bcrypt.hash(
+      inputs.password,
+      sails.config.custom.bcryptSaltRounds
+    );
     return exits.success(hashedPassword);
   },
 };

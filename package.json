@@ -10,39 +10,36 @@
     "user"
   ],
   "dependencies": {
-    "@sailshq/lodash": "~3.10.3",
-    "apidoc": "~0.50.1",
-    "bcrypt": "~5.0.1",
-    "jsonwebtoken": "~8.5.1",
-    "passport": "~0.6.0",
-    "passport-jwt": "~4.0.0",
-    "sails": "~1.5.11",
-    "sails-hook-orm": "~3.0.2",
-    "sails-hook-sockets": "~2.0.0",
-    "sails-postgresql": "~5.0.1",
-    "serve-static": "^1.14.1"
+    "@sailshq/lodash": "^3.10.7",
+    "apidoc": "^1.2.0",
+    "bcrypt": "^6.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "sails": "^1.5.18",
+    "sails-hook-orm": "^4.0.3",
+    "sails-hook-sockets": "^3.0.2",
+    "sails-postgresql": "^5.0.1",
+    "serve-static": "^2.2.1"
   },
   "devDependencies": {
-    "chai": "~4.3.4",
-    "chai-http": "~4.3.0",
-    "eslint": "5.16.0",
-    "istanbul": "^0.4.5",
-    "mocha": "~10.7.0",
-    "mocha-lcov-reporter": "~1.3.0"
-  },
-  "bin": {
-    "apidoc": "./node_modules/.bin/apidoc",
-    "eslint": "./node_modules/eslint/bin/eslint.js",
-    "istanbul": "./node_modules/.bin/istanbul",
-    "mocha": "./node_modules/.bin/mocha"
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "chai-http": "^5.2.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-n": "^18.6.0",
+    "globals": "^17.15.0",
+    "mocha": "^12.0.3",
+    "sails-disk": "^2.1.2"
   },
   "scripts": {
     "postinstall": "npm run apidoc",
     "start": "node app.js",
     "test": "npm run lint && npm run spec && echo 'Done.'",
     "lint": "eslint . --max-warnings=0 --report-unused-disable-directives && echo '✔  Your .js files look good.'",
-    "spec": "mocha test/**/*.spec.js",
-    "coverage": "istanbul cover node_modules/mocha/bin/_mocha --report lcovonly -- --timeout 30000 --reporter spec ./test/**/*.spec.js",
+    "spec": "mocha \"test/**/*.spec.js\"",
+    "coverage": "c8 --reporter=lcovonly --reporter=text mocha --reporter spec \"test/**/*.spec.js\"",
     "apidoc": "apidoc -i ./api -o ./assets"
   },
   "main": "app.js",
@@ -55,6 +52,12 @@
   },
   "license": "GPL-3.0-only",
   "engines": {
-    "node": "~14.21.3"
+    "node": ">=24"
+  },
+  "overrides": {
+    "body-parser@1": "^1.20.9",
+    "compression": "^1.8.2",
+    "proxy-addr": "^2.0.8",
+    "qs": "^6.16.1"
   }
 }

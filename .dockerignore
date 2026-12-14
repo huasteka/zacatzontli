@@ -1,0 +1,9 @@
+.circleci
+.git
+.tmp
+.env
+assets
+config/local.js
+coverage
+node_modules
+*.log

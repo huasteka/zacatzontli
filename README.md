@@ -1,8 +1,7 @@
 # Zacatzontli
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/huasteka/zacatzontli/tree/master.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/huasteka/zacatzontli/tree/master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/6b16f41e717e501d6fbc/maintainability)](https://codeclimate.com/github/huasteka/zacatzontli/maintainability)
-[![Test Coverage](https://api.codeclimate.com/v1/badges/6b16f41e717e501d6fbc/test_coverage)](https://codeclimate.com/github/huasteka/zacatzontli/test_coverage)
+[![codecov](https://codecov.io/gh/huasteka/zacatzontli/branch/master/graph/badge.svg)](https://codecov.io/gh/huasteka/zacatzontli)
 
 Zacatzontli is an open source lightweight authentication manager API developed with [Node JS](https://nodejs.org).
 
@@ -11,8 +10,8 @@ Zacatzontli is an open source lightweight authentication manager API developed w
 The minimum requirements are:
 
 - [PostgreSQL](http://www.postgresql.org) (>= 9.3)
-- [Node JS](https://nodejs.org) (~ 14.21.3)
-- [Sails JS](https://sailsjs.com/) (~ 1.4.2)
+- [Node JS](https://nodejs.org) (>= 24)
+- [Sails JS](https://sailsjs.com/) (~ 1.5, installed by `npm install`)
 
 ## Installation
 
@@ -33,7 +32,7 @@ Change the default values at `config/datastores.js` or set the required environm
 ```
 DATABASE_URL=[postgres_db_connection_url]
 JWT_SECRET_KEY=[jwt_secret_key]
-BCRYPT_PASSWORD_SALT=[bcrypt_password_salt]
+BCRYPT_PASSWORD_SALT=[bcrypt_salt_rounds, defaults to 12]
 ```
 
 ## Tests

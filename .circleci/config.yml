@@ -4,6 +4,7 @@ version: 2.1
 
 orbs:
   node: circleci/node@5.2.0
+  codecov: codecov/codecov@6.1.0
 
 # Define a job to be invoked later in a workflow.
 # See: https://circleci.com/docs/jobs-steps/#jobs-overview & https://circleci.com/docs/configuration-reference/#jobs
@@ -13,10 +14,7 @@ jobs:
     # See: https://circleci.com/docs/executor-intro/ & https://circleci.com/docs/configuration-reference/#executor-job
     executor:
       name: node/default
-      tag: "14.21.3"
-
-    environment:
-      CC_TEST_REPORTER_ID: 282a6f2558f2dca5b1d7ff0bb88edf1b2fa385a014e0e52697a74c5fe3fe3573
+      tag: "24.14.1"
 
     # Add steps to the job
     # See: https://circleci.com/docs/jobs-steps/#steps-overview & https://circleci.com/docs/configuration-reference/#steps
@@ -27,21 +25,17 @@ jobs:
           pkg-manager: npm
           override-ci-command: npm install
       - run:
-          name: "Download Istanbul"
-          command: "npm install -g istanbul"
+          name: "Lint"
+          command: "npm run lint"
       - run:
           name: "Generate Coverage Report"
           command: "npm run coverage"
-      - run:
-          name: "Setup Code Climate"
-          command: |
-            curl -L https://codeclimate.com/downloads/test-reporter/test-reporter-latest-linux-amd64 > ./cc-test-reporter
-            chmod +x ./cc-test-reporter
-      - run:
-          name: "Upload Coverage Report"
-          command: |
-            ./cc-test-reporter format-coverage -t lcov -o ./coverage/codeclimate.json ./coverage/lcov.info
-            ./cc-test-reporter upload-coverage -i ./coverage/codeclimate.json
+      # The orb reads the upload token from CODECOV_TOKEN, which is set in the
+      # CircleCI project settings (never in this file).
+      - codecov/upload:
+          files: ./coverage/lcov.info
+          disable_search: true
+          fail_on_error: true
 
 # Orchestrate jobs using workflows
 # See: https://circleci.com/docs/workflows/ & https://circleci.com/docs/configuration-reference/#workflows
