@@ -13,7 +13,7 @@ jobs:
     # See: https://circleci.com/docs/executor-intro/ & https://circleci.com/docs/configuration-reference/#executor-job
     executor:
       name: node/default
-      tag: "14.21.3"
+      tag: "24.14.1"
 
     environment:
       CC_TEST_REPORTER_ID: 282a6f2558f2dca5b1d7ff0bb88edf1b2fa385a014e0e52697a74c5fe3fe3573
@@ -29,9 +29,6 @@ jobs:
       - run:
           name: "Lint"
           command: "npm run lint"
-      - run:
-          name: "Download Istanbul"
-          command: "npm install -g istanbul"
       - run:
           name: "Generate Coverage Report"
           command: "npm run coverage"
