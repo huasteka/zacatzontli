@@ -56,4 +56,4 @@ Standard Sails layout; the pieces that span multiple files:
 
 ## CI
 
-CircleCI (`.circleci/config.yml`) on Node 24 runs `npm run lint`, then `npm run coverage`, and uploads coverage to Code Climate.
+CircleCI (`.circleci/config.yml`) on Node 24 runs `npm run lint`, then `npm run coverage`, and uploads `coverage/lcov.info` to Codecov with the `codecov/codecov` orb. The upload token comes from the `CODECOV_TOKEN` environment variable in the CircleCI project settings; do not commit it.
