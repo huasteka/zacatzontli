@@ -6,6 +6,9 @@ ENV APP_HOME=/home/zacatzontli/app
 
 WORKDIR ${APP_HOME}
 
+# Safe by default: production refuses to start without its secret. Compose asks for development.
+ENV NODE_ENV=production
+
 COPY . .
 
 # `postinstall` generates the API docs into assets/, so the sources must be copied first.
