@@ -1,3 +1,5 @@
+const sessions = require('../../utils/sessions');
+
 /**
  * @api {delete} /users/:userId Delete user
  * @apiVersion 2.0.0
@@ -38,6 +40,9 @@ module.exports = {
     if (!removedUser) {
       throw 'notFound';
     }
+
+    // the other services would accept the token until the session expired
+    await sessions.remove(inputs.userId);
 
     exits.success();
   },

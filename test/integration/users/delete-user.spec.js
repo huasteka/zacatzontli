@@ -20,6 +20,7 @@ describe('DELETE /api/users/:userId', () => {
     const deleteUserPayload = { name: 'Deleted', email: 'deleted@test.com', password: 'D3le7Ed', role: 'System Admin' };
     const deleteUser = await User.create(deleteUserPayload).fetch();
     const deleteUserToken = await sails.helpers.security.createToken(deleteUser.id);
+    redisData.set(`auth::${deleteUser.id}`, { value: '{}' });
 
     const res = await request.execute(sails.hooks.http.app)
       .delete(`/api/users/${deleteUser.id}`)
@@ -29,5 +30,6 @@ describe('DELETE /api/users/:userId', () => {
 
     const deletedUser = await User.findOne({ id: deleteUser.id });
     chai.expect(deletedUser).to.be.undefined;
+    chai.expect(redisData.has(`auth::${deleteUser.id}`)).to.be.false;
   });
 });
