@@ -1,3 +1,5 @@
+const sessions = require('../../utils/sessions');
+
 /**
  * @api {post} /auth/sign-in Authenticate user
  * @apiVersion 2.0.0
@@ -60,6 +62,8 @@ module.exports = {
     if (!isValid) {
       throw 'passwordDontMatch';
     }
+
+    await sessions.save(user);
 
     const token = await sails.helpers.security.createToken.with({
       userId: user.id,

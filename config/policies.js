@@ -18,10 +18,9 @@ module.exports.policies = {
    ***************************************************************************/
 
   'auth/*': true,
-  'users/*': 'is-authenticated',
-  'users/find-by-id': ['is-authenticated', 'is-self'],
-  'users/update-user': ['is-authenticated', 'is-self'],
-  'users/delete-user': ['is-authenticated', 'is-self'],
-  'users/update-user-password': ['is-authenticated', 'is-self'],
-
+  'users/*': ['is-authenticated', 'has-permission'],
+  'users/find-by-id': ['is-authenticated', 'has-permission', 'is-self'],
+  'users/update-user': ['is-authenticated', 'has-permission', 'is-self'],
+  'users/delete-user': ['is-authenticated', 'has-permission', 'is-self'],
+  'users/update-user-password': ['is-authenticated', 'has-permission', 'is-self'],
 };

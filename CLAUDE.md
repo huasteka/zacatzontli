@@ -41,6 +41,8 @@ const res = await request.execute(sails.hooks.http.app).get('/api/users/profile'
 - `BCRYPT_PASSWORD_SALT` — bcrypt salt **rounds** (integer, default 12), exposed as `sails.config.custom.bcryptSaltRounds`.
 - `config/bootstrap.js` seeds two demo users when the `users` table is empty, but never in the production environment.
 - The `Dockerfile` sets `NODE_ENV=production`; Compose overrides it with `development`.
+- Roles and permission strings live in `api/utils/permissions.js`; the other services check the same strings. `api/utils/sessions.js` writes `auth::<user_id>` to Redis (`REDIS_URL`) on sign-in, sign-up and role change. Tests swap `sessions.store` for a `Map`.
+- `ADMIN_EMAIL` names the user promoted to `System Admin` at startup. Production has `migrate: 'safe'`, so add the column by hand (see the README).
 
 ## Architecture
 

@@ -17,7 +17,7 @@ describe('DELETE /api/users/:userId', () => {
   });
 
   it('should delete the user', async () => {
-    const deleteUserPayload = { name: 'Deleted', email: 'deleted@test.com', password: 'D3le7Ed' };
+    const deleteUserPayload = { name: 'Deleted', email: 'deleted@test.com', password: 'D3le7Ed', role: 'System Admin' };
     const deleteUser = await User.create(deleteUserPayload).fetch();
     const deleteUserToken = await sails.helpers.security.createToken(deleteUser.id);
 

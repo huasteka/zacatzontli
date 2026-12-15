@@ -1,4 +1,10 @@
 const sails = require('sails');
+const sessions = require('../api/utils/sessions');
+
+// stands in for Redis
+global.redisData = new Map();
+sessions.store.set = async (key, value, ttl) => redisData.set(key, { value, ttl });
+sessions.store.del = async (key) => redisData.delete(key);
 
 // Before running any tests...
 before(function (done) {

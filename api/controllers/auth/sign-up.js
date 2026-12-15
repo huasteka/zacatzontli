@@ -1,3 +1,5 @@
+const sessions = require('../../utils/sessions');
+
 /**
  * @api {post} /auth/sign-up Register user
  * @apiVersion 2.0.0
@@ -44,6 +46,8 @@ module.exports = {
 
   fn: async function (inputs, exits) {
     const createdUser = await User.create(inputs).fetch();
+
+    await sessions.save(createdUser);
 
     const token = await sails.helpers.security.createToken.with({
       userId: createdUser.id,

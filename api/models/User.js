@@ -1,8 +1,12 @@
+const { ROLE_NAMES, permissionsFor } = require('../utils/permissions');
+
 /**
  * @apiDefine UserModel
  * @apiSuccess (200) {Number} id
  * @apiSuccess (200) {String} name
  * @apiSuccess (200) {String} email
+ * @apiSuccess (200) {String} role
+ * @apiSuccess (200) {String[]} permissions
  * @apiSuccess (200) {Date} createdAt
  * @apiSuccess (200) {Date} updatedAt
  */
@@ -36,10 +40,17 @@ module.exports = {
       required: true,
       minLength: 6,
     },
+
+    role: {
+      type: 'string',
+      isIn: ROLE_NAMES,
+      defaultsTo: 'Guest',
+    },
   },
 
   customToJSON: function () {
-    return _.omit(this, ['password']);
+    const role = this.role || 'Guest';
+    return { ..._.omit(this, ['password']), role, permissions: permissionsFor(role) };
   },
 
   // Must not be an `async function`: `createEach` runs this hook through

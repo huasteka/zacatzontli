@@ -35,6 +35,18 @@ JWT_SECRET_KEY=[jwt_secret_key]
 BCRYPT_PASSWORD_SALT=[bcrypt_salt_rounds, defaults to 12]
 ```
 
+## Roles
+
+New users are `Guest` and can only see and change their own record. A `System Admin` gives them a role with
+`PUT /api/users/:userId/role`. To create the first administrator, register the account, set `ADMIN_EMAIL` to its
+email and restart the service. `REDIS_URL` points at the Redis that the other services read permissions from.
+
+Production databases are not altered automatically. Before deploying this version, run:
+
+```sql
+ALTER TABLE users ADD COLUMN role text NOT NULL DEFAULT 'Guest';
+```
+
 ## Tests
 
 To execute all tests, open a terminal and execute:

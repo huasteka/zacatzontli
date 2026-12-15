@@ -20,6 +20,8 @@ module.exports = [
         sails: 'readonly',
         _: 'readonly',
         User: 'readonly',
+        // the in-memory Redis of the tests
+        redisData: 'writable',
       },
     },
 
