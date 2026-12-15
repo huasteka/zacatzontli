@@ -37,9 +37,9 @@ const res = await request.execute(sails.hooks.http.app).get('/api/users/profile'
 ## Configuration
 
 - `DATABASE_URL` — Postgres URL (dev default in `config/datastores.js`; production config in `config/env/production.js` requires it and sets `migrate: 'safe'`). Dev uses `migrate: 'alter'`.
-- `JWT_SECRET_KEY` — read via `jwt.js` (falls back to a hardcoded default). Used both by `config/passport.js` (verification) and `sails.config.custom.jwtSecretKey` (signing in `create-token` helper).
+- `JWT_SECRET_KEY` — read via `jwt.js`. Falls back to a hardcoded default, except with `NODE_ENV=production`, where it is required. Used both by `config/passport.js` (verification) and `sails.config.custom.jwtSecretKey` (signing in `create-token` helper). Huitzilopochtli, tepoztecatl and yacatecuhtli verify the same tokens.
 - `BCRYPT_PASSWORD_SALT` — bcrypt salt **rounds** (integer, default 12), exposed as `sails.config.custom.bcryptSaltRounds`.
-- `config/bootstrap.js` seeds two demo users when the `users` table is empty.
+- `config/bootstrap.js` seeds two demo users when the `users` table is empty, but never in the production environment.
 - `NODE_ENV` is not set by the `Dockerfile` or Compose, so those deployments run the development config.
 
 ## Architecture
@@ -48,7 +48,7 @@ Standard Sails layout; the pieces that span multiple files:
 
 - **Routing**: all routes are explicit in `config/routes.js` and map to standalone action files `api/controllers/<controller>/<action>.js` (Sails "actions2" format: `inputs`, `exits`, `fn`). Errors are raised by `throw '<exitName>'`, which maps to the exit's `statusCode`.
 - **Auth flow**: `sign-in` verifies the bcrypt hash (`helpers/security/is-valid-password`) and issues a 12h JWT with payload `{ user_id }` (`helpers/security/create-token`). Protected requests pass through the `is-authenticated` policy → `passport.authenticate('jwt')`, whose strategy is registered in `config/passport.js` and loads the `User` into `req.user`. `passport.initialize()` is wired as `passportInit` in the middleware order in `config/http.js`.
-- **Policies** (`config/policies.js`): `auth/*` is public; `users/*` requires `is-authenticated`. New controllers need an entry here.
+- **Policies** (`config/policies.js`): `auth/*` is public; `users/*` requires `is-authenticated`, and the actions taking `:userId` also require `is-self`. New controllers need an entry here. Blueprint routes are off (`config/blueprints.js`) because they skip these policies.
 - **User model** (`api/models/User.js`): password is hashed in `beforeCreate` (note: not in `beforeUpdate` — `update-user-password` must hash explicitly). Lifecycle callbacks must be plain functions that call `proceed`, not `async function`: `createEach` runs them through `async.each`, which passes no `proceed` to async functions. and stripped from JSON output via `customToJSON`.
 - **Helpers** are invoked as `sails.helpers.<folder>.<camelCaseName>(...)` (e.g. `sails.helpers.security.createToken`).
 - **API docs**: apidoc annotations live in comments in controllers; the shared `@apiDefine UserModel` and `@apiDefine ErrorHandler` blocks are in `api/models/User.js`; `apidoc.json` configures generation, and the output in `assets/` is served statically by the `www` middleware.

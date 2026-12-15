@@ -35,13 +35,13 @@ describe('PUT /api/users/:userId', () => {
     res.should.have.status(400);
   });
 
-  it('should return a 404 not found status if user is not found', async () => {
+  it('should not update another user', async () => {
     const res = await request.execute(sails.hooks.http.app)
       .put('/api/users/9999')
       .send({ name: 'Updated Test' })
       .set('Authorization', `Bearer ${token}`);
 
-    res.should.have.status(404);
+    res.should.have.status(403);
   });
 
   afterEach(async () => {

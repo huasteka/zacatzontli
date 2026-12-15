@@ -5,7 +5,7 @@ chai.should();
 chai.use(chaiHttp);
 
 describe('DELETE /api/users/:userId', () => {
-  it('should return a 404 not found status if user is not found', async () => {
+  it('should not delete another user', async () => {
     let validUser = await User.findOne({ email: 'test@test.com' });
     let token = await sails.helpers.security.createToken(validUser.id);
 
@@ -13,7 +13,7 @@ describe('DELETE /api/users/:userId', () => {
       .delete('/api/users/9999')
       .set('Authorization', `Bearer ${token}`);
 
-    res.should.have.status(404);
+    res.should.have.status(403);
   });
 
   it('should delete the user', async () => {

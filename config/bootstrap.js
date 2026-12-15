@@ -13,7 +13,8 @@ module.exports.bootstrap = async () => {
 
   // By convention, this is a good place to set up fake data during development.
 
-  if (await User.count() > 0) {
+  // The demo users' passwords are public, so never seed them in production
+  if (sails.config.environment === 'production' || await User.count() > 0) {
     return;
   }
 

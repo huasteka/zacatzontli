@@ -26,6 +26,8 @@ module.exports = {
     password: {
       description: 'The plain text new password.',
       type: 'string',
+      // the model's minLength only ever sees the hash
+      minLength: 6,
       required: true,
     },
 

@@ -32,7 +32,7 @@ describe('POST /api/users/:userId/change-password', () => {
     chai.expect(isEqual).to.be.true;
   });
 
-  it('should return a 404 not found status if user is not found', async () => {
+  it('should not change the password of another user', async () => {
     const payload = { password: 'ch4ng3r', passwordConfirmation: 'ch4ng3r' };
 
     const res = await request.execute(sails.hooks.http.app)
@@ -40,7 +40,7 @@ describe('POST /api/users/:userId/change-password', () => {
       .send(payload)
       .set('Authorization', `Bearer ${token}`);
 
-    res.should.have.status(404);
+    res.should.have.status(403);
   });
 
   it('should return a 400 bad request status', async () => {
@@ -49,6 +49,15 @@ describe('POST /api/users/:userId/change-password', () => {
     const res = await request.execute(sails.hooks.http.app)
       .post(`/api/users/${validUser.id}/change-password`)
       .send(updated)
+      .set('Authorization', `Bearer ${token}`);
+
+    res.should.have.status(400);
+  });
+
+  it('should reject a password shorter than 6 characters', async () => {
+    const res = await request.execute(sails.hooks.http.app)
+      .post(`/api/users/${validUser.id}/change-password`)
+      .send({ password: 'a', passwordConfirmation: 'a' })
       .set('Authorization', `Bearer ${token}`);
 
     res.should.have.status(400);

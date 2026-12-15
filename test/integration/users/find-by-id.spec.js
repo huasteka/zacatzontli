@@ -23,11 +23,11 @@ describe('GET /api/users/:userId', () => {
     res.should.have.status(200);
   });
 
-  it('should return a 404 not found status', async () => {
+  it('should not return another user', async () => {
     const res = await request.execute(sails.hooks.http.app)
       .get('/api/users/9999')
       .set('Authorization', `Bearer ${token}`);
 
-    res.should.have.status(404);
+    res.should.have.status(403);
   });
 });
